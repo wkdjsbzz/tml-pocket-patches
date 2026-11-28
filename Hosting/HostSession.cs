@@ -39,6 +39,7 @@ internal static class HostSession
     internal static string LastError { get; private set; }
     internal static bool IsHosting => state is SessionState.Starting or SessionState.Playing;
     internal static bool IsAvailable => UnavailableReason == null;
+    internal static bool IsLoaded => hooks.Count > 0;
     internal static string ConnectionHint()
     {
         string address;
